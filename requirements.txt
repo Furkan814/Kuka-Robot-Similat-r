@@ -1,0 +1,4 @@
+pybullet==3.2.6
+websockets==12.0
+pywebview==4.4.1
+

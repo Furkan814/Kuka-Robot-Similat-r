@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KUKA Web UI - Professional</title>
+    <style>
+        :root {
+            /* Default Light Theme */
+            --bg-main: #f0f2f5;
+            --text-main: #111111;
+            --panel-bg: #ffffff;
+            --panel-border: #d1d5db;
+            --topbar-bg: #ffffff;
+            --group-bg: #f9fafb;
+            --group-border: #e5e7eb;
+            --h3-color: #374151;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --input-text: #111111;
+            --btn-primary-bg: #111111;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #333333;
+            --btn-secondary-bg: #e5e7eb;
+            --btn-secondary-text: #374151;
+            --btn-secondary-hover: #d1d5db;
+            --knob-label: #4b5563;
+            --knob-grad-1: #60a5fa;
+            --knob-grad-2: #3b82f6;
+            --knob-border: #1e3a8a;
+            --knob-indicator: #eff6ff;
+            --knob-ticks: #6b7280;
+            --accent-red: #b91c1c;
+            --accent-red-hover: #991b1b;
+            --accent-teal: #0d9488;
+            --table-th: #6b7280;
+            --table-border: #f3f4f6;
+            --glass-blur: none;
+            --shadow-color: rgba(0, 0, 0, 0.02);
+            --modal-bg: #ffffff;
+        }
+
+        .theme-dark {
+            --bg-main: #0f172a;
+            --text-main: #f8fafc;
+            --panel-bg: #1e293b;
+            --panel-border: #334155;
+            --topbar-bg: #1e293b;
+            --group-bg: #0f172a;
+            --group-border: #334155;
+            --h3-color: #38bdf8;
+            --input-bg: #000000;
+            --input-border: #38bdf8;
+            --input-text: #38bdf8;
+            --btn-primary-bg: #38bdf8;
+            --btn-primary-text: #0f172a;
+            --btn-primary-hover: #0284c7;
+            --btn-secondary-bg: #334155;
+            --btn-secondary-text: #f8fafc;
+            --btn-secondary-hover: #475569;
+            --knob-label: #cbd5e1;
+            --knob-grad-1: #0ea5e9;
+            --knob-grad-2: #0369a1;
+            --knob-border: #0c4a6e;
+            --knob-indicator: #e0f2fe;
+            --knob-ticks: #94a3b8;
+            --accent-red: #ef4444;
+            --accent-red-hover: #dc2626;
+            --accent-teal: #14b8a6;
+            --table-th: #94a3b8;
+            --table-border: #334155;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --modal-bg: #1e293b;
+        }
+
+        .theme-fb {
+            --bg-main: #0a1128;
+            /* Deep Navy */
+            --text-main: #f8fafc;
+            --panel-bg: #0b1536;
+            --panel-border: #f59e0b;
+            /* Yellow border */
+            --topbar-bg: #040814;
+            --group-bg: #0a1128;
+            --group-border: #b45309;
+            --h3-color: #fde047;
+            --input-bg: #0f172a;
+            --input-border: #fcd34d;
+            --input-text: #fef08a;
+            --btn-primary-bg: #fcd34d;
+            --btn-primary-text: #0a1128;
+            --btn-primary-hover: #f59e0b;
+            --btn-secondary-bg: #1e3a8a;
+            --btn-secondary-text: #f8fafc;
+            --btn-secondary-hover: #1e40af;
+            --knob-label: #fde047;
+            --knob-grad-1: #fcd34d;
+            --knob-grad-2: #d97706;
+            --knob-border: #78350f;
+            --knob-indicator: #ffffff;
+            --knob-ticks: #b45309;
+            --accent-red: #dc2626;
+            --accent-red-hover: #b91c1c;
+            --accent-teal: #f59e0b;
+            --table-th: #fcd34d;
+            --table-border: #1e3a8a;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: #0b1536;
+        }
+
+        .theme-modern {
+            --bg-main: #000000;
+            --text-main: #eeeeee;
+            --panel-bg: rgba(25, 25, 25, 0.75);
+            --panel-border: rgba(255, 255, 255, 0.1);
+            --topbar-bg: rgba(15, 15, 15, 0.8);
+            --group-bg: rgba(40, 40, 40, 0.4);
+            --group-border: rgba(255, 255, 255, 0.05);
+            --h3-color: #a855f7;
+            /* Purple accent */
+            --input-bg: rgba(0, 0, 0, 0.5);
+            --input-border: #a855f7;
+            --input-text: #d8b4fe;
+            --btn-primary-bg: #a855f7;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #9333ea;
+            --btn-secondary-bg: rgba(255, 255, 255, 0.1);
+            --btn-secondary-text: #eeeeee;
+            --btn-secondary-hover: rgba(255, 255, 255, 0.2);
+            --knob-label: #e9d5ff;
+            --knob-grad-1: #c084fc;
+            --knob-grad-2: #7e22ce;
+            --knob-border: #3b0764;
+            --knob-indicator: #f3e8ff;
+            --knob-ticks: #9333ea;
+            --accent-red: #f43f5e;
+            --accent-red-hover: #e11d48;
+            --accent-teal: #2dd4bf;
+            --table-th: #c084fc;
+            --table-border: rgba(255, 255, 255, 0.05);
+            --glass-blur: blur(12px);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --modal-bg: rgba(25, 25, 25, 0.95);
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Üst Menü */
+        #top-bar {
+            height: 50px;
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            z-index: 20;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+        }
+
+        .brand {
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .status-indicators span {
+            color: var(--knob-label);
+            display: flex;
+            align-items: center;
+        }
+
+        .status-indicators span#sys-status {
+            color: #f59e0b;
+        }
+
+        /* Ana İçerik Bölümü */
+        #main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sol ve Sağ Paneller */
+        .panel {
+            width: 380px;
+            background: var(--panel-bg);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 10;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            transition: background-color 0.3s;
+        }
+
+        #left-panel {
+            border-right: 1px solid var(--panel-border);
+            box-shadow: 4px 0 15px var(--shadow-color);
+        }
+
+        #right-panel {
+            border-left: 1px solid var(--panel-border);
+            box-shadow: -4px 0 15px var(--shadow-color);
+        }
+
+        #view-container {
+            flex: 1;
+            position: relative;
+            background-color: var(--bg-main);
+            /* Fallback */
+        }
+
+        /* Grup Ayarları Tasarımı */
+        .settings-group {
+            background: var(--group-bg);
+            border: 1px solid var(--group-border);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .settings-group h3 {
+            margin-top: 0;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: var(--h3-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--group-border);
+            padding-bottom: 8px;
+        }
+
+        /* Tablolar (DH ve Matris) */
+        .dh-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .dh-table th {
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 8px;
+            color: var(--table-th);
+            font-weight: 600;
+        }
+
+        .dh-table td {
+            padding: 6px 0;
+            border-bottom: 1px solid var(--table-border);
+            color: var(--text-main);
+        }
+
+        .matrix-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--input-bg);
+            padding: 10px;
+            border: 1px solid var(--group-border);
+            border-radius: 6px;
+        }
+
+        /* IK ve FK Girdileri */
+        .ik-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .ik-row label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--knob-label);
+        }
+
+        .ik-row input[type=number] {
+            width: 100px;
+            text-align: right;
+            padding: 4px 8px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--input-text);
+        }
+
+        .slider-row {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .slider-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .slider-row label {
+            font-weight: 600;
+            width: 30px;
+            font-size: 0.9rem;
+            color: var(--knob-label);
+        }
+
+        input[type=range] {
+            flex: 1;
+            margin: 0 12px;
+            accent-color: var(--btn-primary-bg);
+            height: 5px;
+            border-radius: 3px;
+        }
+
+        /* Potansiyometre (Knob) CSS */
+        .fk-group h3 {
+            text-align: center;
+        }
+
+        .knob-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 10px;
+            margin-bottom: 20px;
+        }
+
+        .knob-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .knob-container label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--knob-label);
+            margin-bottom: 8px;
+        }
+
+        .knob-outer {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .knob-ticks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(from -135deg, var(--knob-ticks) 0deg, var(--knob-ticks) 2deg, transparent 2deg, transparent 15deg);
+            -webkit-mask-image: radial-gradient(transparent 60%, black 62%);
+            mask-image: radial-gradient(transparent 60%, black 62%);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 50%, 0 80%);
+        }
+
+        .knob {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--knob-grad-1), var(--knob-grad-2));
+            border: 2px solid var(--knob-border);
+            position: relative;
+            cursor: ns-resize;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            transform: rotate(-135deg);
+        }
+
+        .knob-indicator {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--knob-indicator);
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .knob-input {
+            margin-top: 15px;
+            width: 50px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--input-text);
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            padding: 4px 6px;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .knob-input:focus {
+            box-shadow: 0 0 0 2px var(--btn-primary-bg);
+            border-color: var(--btn-primary-bg);
+        }
+
+        .val-display {
+            width: 45px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--input-text);
+            font-size: 0.85rem;
+            background: var(--input-bg);
+            padding: 4px 6px;
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+        }
+
+        /* Butonlar */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .action-btn.primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+
+        .action-btn.primary:hover {
+            background-color: var(--btn-primary-hover);
+        }
+
+        .action-btn.secondary {
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+        }
+
+        .action-btn.secondary:hover {
+            background-color: var(--btn-secondary-hover);
+        }
+
+        .action-red {
+            background-color: var(--accent-red) !important;
+            color: #ffffff !important;
+        }
+
+        .action-red:hover {
+            background-color: var(--accent-red-hover) !important;
+        }
+
+        .action-teal {
+            background-color: var(--accent-teal) !important;
+            color: #ffffff !important;
+        }
+
+        #status-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #ef4444;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+            font-weight: 700;
+            font-size: 0.95rem;
+            pointer-events: none;
+            display: none;
+            color: #ef4444;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- ÜST MENÜ -->
+        <header id="top-bar">
+            <div class="brand">KUKA KR 5 R650 :: PROFESSIONAL KINEMATIC ENGINE</div>
+            <div class="status-indicators">
+                <button id="btn-spawn-modal"
+                    style="display: none; background: #8b5cf6; color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(139, 92, 246, 0.4); transition: background 0.2s; margin-right: 6px;">📦
+                    Sahne & Nesne Yönetimi</button>
+                <button id="btn-teach-modal"
+                    style="display: none; background: #ec4899; color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(236, 72, 153, 0.4); transition: background 0.2s; margin-right: 6px;">🤖
+                    Manuel Programlama</button>
+                <button id="btn-settings"
+                    style="background: #3b82f6; color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.4); transition: background 0.2s; margin-right: 6px;">⚙️
+                    Ayarlar</button>
+                <button id="btn-scene"
+                    style="display: none; background: #059669; color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.4); transition: background 0.2s; margin-right: 6px;">📦
+                    Ortam Modeller</button>
+                <button id="btn-restart-backend"
+                    style="background: #ef4444; color: white; border: none; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(239, 68, 68, 0.4); transition: background 0.2s;">🔄
+                    Backend Yeniden Başlat</button>
+                <span id="sys-status">Sistem: Bağlanıyor...</span>
+                <span id="fps-counter">FPS: 0</span>
+                <span id="time-display">Zaman: 00:00:00</span>
+            </div>
+        </header>
+
+        <!-- ORTAM MODELLERİ MODALI -->
+        <div id="scene-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.55); z-index: 200; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+            <div
+                style="background: var(--modal-bg); color: var(--text-main); padding: 25px; border-radius: 12px; width: 420px; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid var(--panel-border);">
+                <h3
+                    style="margin-top: 0; border-bottom: 2px solid var(--group-border); padding-bottom: 10px; color: var(--h3-color); font-family: 'Segoe UI', sans-serif;">
+                    📦 Ortam Modelleri</h3>
+                <p style="font-size: 0.85rem; color: var(--knob-label); margin-bottom: 15px;">Sahneye yüklenmiş olan
+                    nesneleri aşağıdan görüntüleyebilir ve görünürlüklerini değiştirebilirsiniz.</p>
+                <div id="scene-object-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                <div
+                    style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--group-border); display: flex; gap: 10px;">
+                    <button id="btn-scene-all-show" class="action-btn secondary" style="flex:1; font-size:0.8rem;">👁️
+                        Tümünü Göster</button>
+                    <button id="btn-scene-all-hide" class="action-btn secondary" style="flex:1; font-size:0.8rem;">🚫
+                        Tümünü Gizle</button>
+                    <button id="btn-close-scene" class="action-btn primary"
+                        style="flex:1; font-size:0.8rem;">Kapat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AYARLAR MODALI -->
+        <div id="settings-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 200; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+            <div
+                style="background: var(--modal-bg); color: var(--text-main); padding: 25px; border-radius: 8px; width: 350px; box-shadow: 0 10px 25px var(--shadow-color); border: 1px solid var(--panel-border);">
+                <h3
+                    style="margin-top: 0; border-bottom: 2px solid var(--group-border); padding-bottom: 10px; font-family: 'Segoe UI', sans-serif; color: var(--h3-color);">
+                    ⚙️ Arayüz Ayarları</h3>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px; color: var(--knob-label);">Tema
+                        (Renk Paleti):</label>
+                    <select id="theme-selector"
+                        style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 1rem; cursor: pointer;">
+                        <option value="light">Açık Tema (Klasik)</option>
+                        <option value="dark">Koyu Tema (Dark Mode)</option>
+                        <option value="fb">Fenerbahçe Teması</option>
+                        <option value="modern">Modern Tema (Glassmorphism)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px; color: var(--knob-label);">İleri
+                        Kinematik Kontrol Tipi:</label>
+                    <select id="ui-selector"
+                        style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 1rem; cursor: pointer;">
+                        <option value="knob">Döndürmeli (Potansiyometre)</option>
+                        <option value="slider">Kaydırmalı (Slider)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px; color: var(--knob-label);">Robot
+                        Animasyon Hızı:</label>
+                    <select id="anim-speed"
+                        style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 1rem; cursor: pointer;">
+                        <option value="1.0">Anında (Işınlanma)</option>
+                        <option value="0.2">Hızlı</option>
+                        <option value="0.05" selected>Normal</option>
+                        <option value="0.01">Yavaş</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label
+                        style="font-weight: 600; display: block; margin-bottom: 8px; color: var(--knob-label);">Potansiyometre
+                        Hassasiyeti (Tekerlek):</label>
+                    <select id="knob-step"
+                        style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 1rem; cursor: pointer;">
+                        <option value="0.1">0.1 Derece (Çok Hassas)</option>
+                        <option value="1" selected>1 Derece (Normal)</option>
+                        <option value="5">5 Derece (Hızlı)</option>
+                        <option value="10">10 Derece (Çok Hızlı)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px; color: var(--knob-label);">Arayüz Modu (Görünüm):</label>
+                    <select id="ui-mode-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 1rem; cursor: pointer;">
+                        <option value="sade" selected>Sade Mod (Başlangıç - Sadece Robot)</option>
+                        <option value="gelismis">Gelişmiş Mod (Tüm Nesneler ve Gelişmiş Kontroller)</option>
+                    </select>
+                </div>
+
+                <div id="fenerbahce-mode-container" style="display: block; margin-bottom: 25px; background: rgba(0, 20, 51, 0.6); padding: 15px; border-radius: 8px; border: 1px solid #ffed4a; text-align: center;">
+                    <h4 style="margin: 0 0 8px 0; color: #ffed4a; font-size: 1.05rem;">💛💙 Fenerbahçe Kanarya Modu</h4>
+                    <p style="font-size: 0.8rem; color: #e2e8f0; margin-bottom: 12px;">Zemini laciverte boyar, 3D uzayda sarı bir kanarya silüeti çizer ve robot kolu bu rotayı mükemmel bir şekilde takip eder!</p>
+                    <button id="btn-start-fenerbahce" class="action-btn" style="width: 100%; background: #ffed4a; color: #001433; font-weight: bold; font-size: 0.9rem; padding: 10px; border-radius: 6px; border: none; cursor: pointer;">💛💙 Kanarya Rotasını Başlat</button>
+                </div>
+
+                <button id="btn-close-settings" class="action-btn primary" style="width: 100%;">Kaydet ve Kapat</button>
+            </div>
+        </div>
+
+        <!-- SAHNE YÖNETİMİ VE NESNE EKLEME MODALI -->
+        <div id="spawn-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.55); z-index: 200; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+            <div
+                style="background: var(--modal-bg); color: var(--text-main); padding: 25px; border-radius: 12px; width: 450px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid var(--panel-border);">
+                <h3
+                    style="margin-top: 0; border-bottom: 2px solid var(--group-border); padding-bottom: 10px; font-family: 'Segoe UI', sans-serif; color: var(--h3-color);">
+                    📦 Sahne & Nesne Yönetimi</h3>
+
+                <div style="margin-bottom: 20px; background: var(--group-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--group-border);">
+                    <h4 style="margin: 0 0 10px 0; color: var(--h3-color);">➕ Yeni Nesne Ekle</h4>
+                    <div style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 6px;">Nesne Tipi</label>
+                        <select id="spawn-type" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 0.9rem;">
+                            <option value="masa">Masa / Platform (Sabit)</option>
+                            <option value="kutu">İş Parçası (Kutu - Dinamik)</option>
+                            <option value="thor_hammer">Thor'un Çekici (Mjolnir - Dinamik)</option>
+                            <option value="silindir">Engel (Silindir - Dinamik)</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 0.85rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 6px;">Boyutlar (G, D, Y - Metre)</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="number" id="spawn-w" value="0.3" step="0.05" style="flex: 1; padding: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); border-radius: 4px; text-align: center;">
+                            <input type="number" id="spawn-d" value="0.3" step="0.05" style="flex: 1; padding: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); border-radius: 4px; text-align: center;">
+                            <input type="number" id="spawn-h" value="0.4" step="0.05" style="flex: 1; padding: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); border-radius: 4px; text-align: center;">
+                        </div>
+                    </div>
+                    <button class="action-btn primary" onclick="spawnObject()" style="width: 100%;">Sahneye Ekle</button>
+                </div>
+
+                <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--h3-color);">🗂️ Sahne Elemanları Havuzu</h4>
+                    <div id="object-list-container" style="overflow-y: auto; flex: 1; padding-right: 4px;"></div>
+                </div>
+
+                <button id="btn-close-spawn" class="action-btn primary" style="width: 100%;">Kapat</button>
+            </div>
+        </div>
+
+        <!-- MANUEL PROGRAMLAMA (TEACH PENDANT) MODALI -->
+        <div id="teach-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.55); z-index: 200; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+            <div
+                style="background: var(--modal-bg); color: var(--text-main); padding: 25px; border-radius: 12px; width: 450px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid var(--panel-border);">
+                <h3
+                    style="margin-top: 0; border-bottom: 2px solid var(--group-border); padding-bottom: 10px; font-family: 'Segoe UI', sans-serif; color: var(--h3-color);">
+                    🤖 Manuel Programlama (Teach Pendant)</h3>
+                <p style="font-size: 0.85rem; color: var(--knob-label); margin-bottom: 15px;">Robotun ucundaki 3D Gizmo'yu veya sağ paneldeki eksenleri kullanarak robotu hareket ettirin. Gripper işlemlerini ve ara noktaları kaydedip kendi yörüngelerinizi oluşturun.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; background: var(--group-bg); padding: 12px; border-radius: 8px; border: 1px solid var(--group-border);">
+                    <button id="btn-toggle-gizmo" class="action-btn primary" style="width: 100%; background: #3b82f6;">🎛️ Gizmo Modu: KAPALI (Açmak İçin Tıkla)</button>
+                    <button id="btn-switch-gizmo-mode" class="action-btn secondary" style="width: 100%; display: none; background: #0d9488; color: white;">🔄 İlerleme / Rotasyon Değiştir (Şu an: İlerleme)</button>
+                    <button id="btn-gizmo-translate" style="display:none;"></button>
+                    <button id="btn-gizmo-rotate" style="display:none;"></button>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button id="btn-manual-attach" class="action-btn primary" style="flex: 1; background: #f59e0b;">🧲 Kutuyu Tut</button>
+                    <button id="btn-manual-detach" class="action-btn primary" style="flex: 1; background: #6366f1;">🖐️ Bırak</button>
+                </div>
+
+                <button id="btn-record-waypoint" class="action-btn primary" style="width: 100%; margin-bottom: 20px; background: #10b981;">📍 Mevcut Konumu Kaydet (Waypoint)</button>
+
+                <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 20px; background: var(--group-bg); padding: 12px; border-radius: 8px; border: 1px solid var(--group-border);">
+                    <h4 style="margin: 0 0 10px 0; color: var(--h3-color);">📋 Kaydedilen Yörünge Adımları</h4>
+                    <div id="waypoint-list" style="overflow-y: auto; flex: 1; font-size: 0.85rem; display: flex; flex-direction: column; gap: 6px;">
+                        <div style="color: var(--knob-label); font-style: italic;">Henüz nokta kaydedilmedi.</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button id="btn-execute-program" class="action-btn primary" style="flex: 2; background: #3b82f6;">▶️ Programı Çalıştır</button>
+                    <button id="btn-clear-program" class="action-btn action-red" style="flex: 1;">🗑️ Temizle</button>
+                </div>
+
+                <button id="btn-close-teach" class="action-btn secondary" style="width: 100%;">Kapat</button>
+            </div>
+        </div>
+
+        <!-- ANA İÇERİK BÖLÜMÜ -->
+        <div id="main-content">
+            <!-- SOL PANEL -->
+            <aside class="panel" id="left-panel" style="display: flex; flex-direction: column; gap: 15px; overflow-y: auto;">
+                <div class="settings-group">
+                    <h3>Denavit-Hartenberg (DH) Parametreleri</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center;">
+                            <thead>
+                                <tr style="background: var(--btn-secondary-bg); color: var(--knob-label); border-bottom: 2px solid var(--group-border);">
+                                    <th style="padding: 6px;">Eklem (i)</th>
+                                    <th style="padding: 6px;">aᵢ (m)</th>
+                                    <th style="padding: 6px;">αᵢ (°)</th>
+                                    <th style="padding: 6px;">dᵢ (m)</th>
+                                    <th style="padding: 6px;">θᵢ (°)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>1</td><td>0.180</td><td>-90</td><td>0.400</td><td>q1</td></tr>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>2</td><td>0.600</td><td>0</td><td>0.000</td><td>q2</td></tr>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>3</td><td>0.120</td><td>90</td><td>0.000</td><td>q3</td></tr>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>4</td><td>0.000</td><td>-90</td><td>0.620</td><td>q4</td></tr>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>5</td><td>0.000</td><td>90</td><td>0.000</td><td>q5</td></tr>
+                                <tr style="border-bottom: 1px solid var(--group-border);"><td>6</td><td>0.000</td><td>0</td><td>0.115</td><td>q6</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Anlık Dönüşüm Matrisi (TCP)</h3>
+                    <div class="matrix-display" id="tcp-matrix">
+                        [ 1.00  0.00  0.00  0.46 ]<br>
+                        [ 0.00  1.00  0.00 -0.00 ]<br>
+                        [ 0.00  0.00  1.00  0.69 ]<br>
+                        [ 0.00  0.00  0.00  1.00 ]
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 3D GÖRÜNTÜ ALANI -->
+            <main id="view-container">
+                <div id="status-overlay">⚠️ ÇARPIŞMA ENGELLENDİ!</div>
+            </main>
+
+            <!-- SAĞ PANEL -->
+            <aside class="panel" id="right-panel">
+                <div class="settings-group" id="pick-place-group" style="display: none;">
+                    <h3>Pick-and-Place Planlayıcı</h3>
+                    <div style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 6px;">Taşınacak İş Parçası</label>
+                        <select id="plan-item-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 0.9rem;">
+                            <option value="">Seçiniz...</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 6px;">Hedef İstasyon / Masa</label>
+                        <select id="plan-target-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 0.9rem;">
+                            <option value="">Seçiniz...</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 0.85rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 6px;">Yaklaşma Ofseti (Z Metre)</label>
+                        <input type="number" id="plan-offset" value="0.15" step="0.01" style="width: 100%; padding: 8px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); border-radius: 4px; box-sizing: border-box;">
+                    </div>
+                    <button class="action-btn" style="width: 100%; background: #10b981; color: white;" onclick="runPickPlace()">Yörüngeyi Hesapla ve Çalıştır</button>
+                </div>
+
+                <div class="settings-group" id="workspace-cloud-group">
+                    <h3>🌐 Çalışma Uzayı Analizi (Workspace Cloud)</h3>
+                    <p style="font-size: 0.75rem; color: var(--knob-label); margin-bottom: 10px;">Robotun kendi kendine çarpmadan ulaşabildiği tüm 3D noktaları analiz eder ve kaydeder.</p>
+                    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                        <button class="action-btn" id="btn-load-workspace" style="flex: 1; background: #3b82f6; color: white; font-size: 0.8rem; padding: 8px;">🌐 Önbellekten Göster</button>
+                        <button class="action-btn" id="btn-generate-workspace" style="flex: 1; background: #8b5cf6; color: white; font-size: 0.8rem; padding: 8px;">⚡ Yeni Analiz Başlat</button>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <label style="font-size: 0.8rem; font-weight: 600; color: var(--knob-label); display: block; margin-bottom: 4px;">Görünüm Modu:</label>
+                        <select id="workspace-view-mode" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--input-text); font-size: 0.85rem;">
+                            <option value="points">🟢 Nokta Bulutu (Jet Colormap)</option>
+                            <option value="mesh">🕸️ Tel Kafes Ağ (Wireframe Mesh)</option>
+                            <option value="hybrid">✨ İkisi Birlikte (Hybrid Görünüm)</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-main); margin-bottom: 10px;">
+                        <span>Bulut Görünürlüğü:</span>
+                        <input type="checkbox" id="cb-toggle-workspace" checked style="width: 16px; height: 16px; cursor: pointer;">
+                    </div>
+                    <button class="action-btn" id="btn-replay-workspace-anim" style="width: 100%; background: #10b981; color: white; font-size: 0.8rem; padding: 6px;">🎬 Büyüme Animasyonunu Tekrar Oynat</button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Ters Kinematik (TCP IK - Milimetre & Derece)</h3>
+                    <div class="ik-row"><label>X (mm):</label><input type="number" id="ik-x" value="460" step="5" onchange="updateIK()"></div>
+                    <div class="ik-row"><label>Y (mm):</label><input type="number" id="ik-y" value="0" step="5" onchange="updateIK()"></div>
+                    <div class="ik-row"><label>Z (mm):</label><input type="number" id="ik-z" value="693" step="5" onchange="updateIK()"></div>
+                    <div class="ik-row"><label>Roll (°):</label><input type="number" id="ik-r" value="0.0" step="5" onchange="updateIK()"></div>
+                    <div class="ik-row"><label>Pitch (°):</label><input type="number" id="ik-p" value="0.0" step="5" onchange="updateIK()"></div>
+                    <div class="ik-row"><label>Yaw (°):</label><input type="number" id="ik-yw" value="0.0" step="5" onchange="updateIK()"></div>
+                    <div class="btn-group">
+                        <button id="btn-ik-solve" class="action-btn primary">Hedefe Git</button>
+                    </div>
+                </div>
+
+                <div class="settings-group fk-group" id="fk-group-container">
+                    <h3>İleri Kinematik (Forward Kinematics)</h3>
+
+                    <!-- DÖNDÜRMELİ (KNOB) ARAYÜZÜ -->
+                    <div id="ui-mode-knob" style="display: block;">
+                        <div class="knob-grid">
+                            <div class="knob-container">
+                                <label>J1</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob1" data-min="-180" data-max="180">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j1_knob" class="knob-input" value="0" min="-180" max="180">
+                            </div>
+                            <div class="knob-container">
+                                <label>J2</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob2" data-min="-190" data-max="190">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j2_knob" class="knob-input" value="0" min="-190" max="190">
+                            </div>
+                            <div class="knob-container">
+                                <label>J3</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob3" data-min="-156" data-max="156">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j3_knob" class="knob-input" value="0" min="-156" max="156">
+                            </div>
+                            <div class="knob-container">
+                                <label>J4</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob4" data-min="-185" data-max="185">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j4_knob" class="knob-input" value="0" min="-185" max="185">
+                            </div>
+                            <div class="knob-container">
+                                <label>J5</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob5" data-min="-120" data-max="120">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j5_knob" class="knob-input" value="0" min="-120" max="120">
+                            </div>
+                            <div class="knob-container">
+                                <label>J6</label>
+                                <div class="knob-outer">
+                                    <div class="knob-ticks"></div>
+                                    <div class="knob" id="knob6" data-min="-350" data-max="350">
+                                        <div class="knob-indicator"></div>
+                                    </div>
+                                </div>
+                                <input type="number" id="j6_knob" class="knob-input" value="0" min="-350" max="350">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KAYDIRMALI (SLIDER) ARAYÜZÜ -->
+                    <div id="ui-mode-slider" style="display: none; background: var(--group-bg); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--group-border);">
+                        <div class="slider-row"><label>J1</label><input type="range" id="j1_slider" min="-180" max="180" value="0"><span class="val-display" id="v1_slider">0°</span></div>
+                        <div class="slider-row"><label>J2</label><input type="range" id="j2_slider" min="-190" max="190" value="0"><span class="val-display" id="v2_slider">0°</span></div>
+                        <div class="slider-row"><label>J3</label><input type="range" id="j3_slider" min="-156" max="156" value="0"><span class="val-display" id="v3_slider">0°</span></div>
+                        <div class="slider-row"><label>J4</label><input type="range" id="j4_slider" min="-185" max="185" value="0"><span class="val-display" id="v4_slider">0°</span></div>
+                        <div class="slider-row"><label>J5</label><input type="range" id="j5_slider" min="-120" max="120" value="0"><span class="val-display" id="v5_slider">0°</span></div>
+                        <div class="slider-row"><label>J6</label><input type="range" id="j6_slider" min="-350" max="350" value="0"><span class="val-display" id="v6_slider">0°</span></div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="btn-reset-axes" class="action-btn action-red">Eksenleri Sıfırla</button>
+                        <button id="btn-fk-apply" class="action-btn primary" style="background-color: #0d9488;">Eksene Git</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+    <!-- Import Map for ES Modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.146.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.146.0/examples/jsm/",
+            "three/examples/jsm/": "https://unpkg.com/three@0.146.0/examples/jsm/",
+            "urdf-loader": "https://unpkg.com/urdf-loader/src/URDFLoader.js"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { TransformControls } from 'three/addons/controls/TransformControls.js';
+        import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+        import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+        import URDFLoader from 'urdf-loader';
+
+        const viewContainer = document.getElementById('view-container');
+
+        // Zaman Güncelleyici
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('time-display').innerText = 'Zaman: ' + now.toLocaleTimeString('tr-TR');
+        }, 1000);
+
+        // 1. SAHNE VE KAMERA
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf0f2f5);
+        scene.fog = new THREE.Fog(0xf0f2f5, 2, 10);
+
+        const camera = new THREE.PerspectiveCamera(45, viewContainer.clientWidth / viewContainer.clientHeight, 0.1, 100);
+        camera.position.set(1.5, 1.2, 1.5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(viewContainer.clientWidth, viewContainer.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        viewContainer.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.set(0, 0.4, 0);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        // 2. IŞIKLANDIRMA
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+
+        const mainLight = new THREE.DirectionalLight(0xffffff, 1.0);
+        mainLight.position.set(5, 8, 3);
+        mainLight.castShadow = true;
+        mainLight.shadow.mapSize.width = 2048;
+        mainLight.shadow.mapSize.height = 2048;
+        mainLight.shadow.bias = -0.0001;
+        scene.add(mainLight);
+
+        const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+        fillLight.position.set(-5, 4, -5);
+        scene.add(fillLight);
+
+        // Zemin Grid
+        const gridHelper = new THREE.GridHelper(10, 50, 0x999999, 0xdddddd);
+        gridHelper.material.opacity = 0.8;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+
+        const planeGeo = new THREE.PlaneGeometry(10, 10);
+        const planeMat = new THREE.ShadowMaterial({ opacity: 0.15 });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        plane.receiveShadow = true;
+        scene.add(plane);
+
+        let robot = null;
+        const statusEl = document.getElementById('status-overlay');
+
+        // 3. KUKA ROBOT YÜKLEME
+        const manager = new THREE.LoadingManager();
+        const loader = new URDFLoader(manager);
+        // Tarayıcı önbelleğini atlamak için dinamik versiyon parametresi (cache-buster) ekliyoruz
+        const urdfUrl = '../robot%20kolu/robots/kr5sixx_r650wp_description.URDF?v=' + Date.now();
+
+        loader.load(urdfUrl,
+            result => {
+                robot = result;
+                robot.traverse(c => {
+                    if (c.isMesh) {
+                        c.castShadow = true;
+                        c.receiveShadow = true;
+
+                        let partColor = 0xf8f9fa;
+                        let isEndEffector = false;
+                        c.traverseAncestors(parent => {
+                            if (parent.name && (parent.name.toLowerCase().includes("palm") || parent.name.toLowerCase().includes("wrist"))) {
+                                isEndEffector = true;
+                            }
+                        });
+
+                        if (isEndEffector) {
+                            partColor = 0x222222;
+                        }
+
+                        c.material = new THREE.MeshStandardMaterial({
+                            color: partColor,
+                            metalness: 0.2,
+                            roughness: 0.4,
+                        });
+                    }
+                });
+
+                // URDFLoader'ın olası iç kısıtlamalarını ve önbelleğini kesin olarak ezmek için limitleri dinamik genişlet:
+                if (robot.joints) {
+                    const jNames = ['shoulder_yaw', 'shoulder_pitch', 'elbow_pitch', 'elbow_roll', 'wrist_pitch', 'wrist_roll'];
+                    jNames.forEach(jName => {
+                        if (robot.joints[jName] && robot.joints[jName].limit) {
+                            robot.joints[jName].limit.lower = -Math.PI;
+                            robot.joints[jName].limit.upper = Math.PI;
+                        }
+                    });
+                }
+
+                robot.rotation.x = -Math.PI / 2;
+                scene.add(robot);
+                console.log("🚀 KUKA Robot Yüklendi!");
+            },
+            undefined,
+            error => { console.error("URDF Yükleme Hatası:", error); }
+        );
+
+        // 4. WEBSOCKET BAĞLANTISI
+        const ws = new WebSocket('ws://localhost:8765');
+        const sysStatus = document.getElementById('sys-status');
+
+        ws.onopen = () => {
+            sysStatus.innerText = "Sistem: Çevrimiçi";
+            sysStatus.style.color = "#10b981";
+            sendJoints();
+            // Sahne nesnelerini iste
+            ws.send(JSON.stringify({ type: 'get_scene' }));
+            // Sayfa yenilendiğinde (F5) HTML dropdown Sade Mod'da ise arkaplanı da temizle
+            const modeEl = document.getElementById('ui-mode-select');
+            if (modeEl && modeEl.value === 'sade') {
+                ws.send(JSON.stringify({ type: 'unload_advanced_scene' }));
+            }
+        };
+
+        ws.onclose = () => {
+            sysStatus.innerText = "Sistem: Çevrimdışı";
+            sysStatus.style.color = "#ef4444";
+        };
+
+        // Backend Yeniden Başlatma Tuşu
+        document.getElementById('btn-restart-backend').addEventListener('click', () => {
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'restart_backend' }));
+                sysStatus.innerText = "Yeniden Başlatılıyor...";
+                sysStatus.style.color = "#f59e0b";
+
+                // Sunucunun yeniden başlaması için 2 saniye bekle ve sayfayı yenile
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } else {
+                // Sadece sayfayı yenile
+                location.reload();
+            }
+        });
+
+        // Ortam Modelleri Modalı
+        const sceneModal = document.getElementById('scene-modal');
+        const btnScene = document.getElementById('btn-scene');
+        const btnCloseScene = document.getElementById('btn-close-scene');
+        const btnSceneAllShow = document.getElementById('btn-scene-all-show');
+        const btnSceneAllHide = document.getElementById('btn-scene-all-hide');
+        const sceneObjectList = document.getElementById('scene-object-list');
+
+        btnScene.addEventListener('click', () => { sceneModal.style.display = 'flex'; });
+        btnCloseScene.addEventListener('click', () => { sceneModal.style.display = 'none'; });
+        btnSceneAllShow.addEventListener('click', () => {
+            Object.values(sceneMeshes).forEach(m => { if (m) m.visible = true; });
+            sceneObjectList.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = true);
+        });
+        btnSceneAllHide.addEventListener('click', () => {
+            Object.values(sceneMeshes).forEach(m => { if (m) m.visible = false; });
+            sceneObjectList.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+        });
+
+        // Sahne nesneleri: Three.js mesh referansları
+        const sceneMeshes = {};
+
+        // PyBullet koordinatını Three.js koordinatına çevir:
+        // PyBullet [x, y, z] (Z-up) -> Three.js [x, z, -y] (Y-up)
+        function pb2three(pos) {
+            return { x: pos[0], y: pos[2], z: -pos[1] };
+        }
+        function pb2threeSize(size) {
+            // size [wx, wy, wz] PyBullet -> Three.js BoxGeometry (wx, wz, wy)
+            return { x: size[0], y: size[2], z: size[1] };
+        }
+
+        // Hex rengi Three.js rengi formatına çevir
+        function hexToThree(hex) {
+            return new THREE.Color(hex);
+        }
+
+        // Sahne nesnesi oluştur
+        function buildSceneObject(obj) {
+            if (threeObjects[obj.id]) {
+                sceneMeshes[obj.id] = threeObjects[obj.id];
+                return;
+            }
+            if (sceneMeshes[obj.id]) return;
+            const tsz = pb2threeSize(obj.size);
+            const tpos = pb2three(obj.pos);
+            const geo = new THREE.BoxGeometry(tsz.x, tsz.y, tsz.z);
+
+            let mat;
+            if (obj.category === 'workpiece') {
+                // Turuncu kutu: parlak yüzey, metalik görünüm
+                mat = new THREE.MeshStandardMaterial({
+                    color: hexToThree(obj.color),
+                    metalness: 0.1,
+                    roughness: 0.5,
+                    emissive: new THREE.Color(obj.color).multiplyScalar(0.08)
+                });
+            } else if (obj.category === 'table' || obj.category === 'leg') {
+                // Ahşap masa: daha mat
+                mat = new THREE.MeshStandardMaterial({
+                    color: hexToThree(obj.color),
+                    metalness: 0.0,
+                    roughness: 0.85,
+                });
+            } else if (obj.category === 'structure') {
+                // Metalik kaide
+                mat = new THREE.MeshStandardMaterial({
+                    color: hexToThree(obj.color),
+                    metalness: 0.7,
+                    roughness: 0.3,
+                });
+            } else {
+                mat = new THREE.MeshStandardMaterial({ color: hexToThree(obj.color) });
+            }
+
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(tpos.x, tpos.y, tpos.z);
+            mesh.castShadow = obj.castShadow || false;
+            mesh.receiveShadow = true;
+            mesh.name = obj.id;
+            scene.add(mesh);
+            sceneMeshes[obj.id] = mesh;
+
+            // Sahne listesine ekle (sadece label'ı olanlar)
+            if (obj.label) {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--group-bg); border:1px solid var(--group-border); border-radius:8px;';
+
+                const colorDot = document.createElement('div');
+                colorDot.style.cssText = `width:14px; height:14px; border-radius:3px; background:${obj.color}; flex-shrink:0; box-shadow: 0 0 4px ${obj.color}55;`;
+
+                const labelSpan = document.createElement('span');
+                labelSpan.style.cssText = 'flex:1; font-size:0.88rem; font-weight:600; color:var(--text-main);';
+                labelSpan.textContent = obj.label;
+
+                const catBadge = document.createElement('span');
+                catBadge.style.cssText = 'font-size:0.7rem; padding:2px 6px; border-radius:4px; background:var(--btn-secondary-bg); color:var(--knob-label); text-transform:uppercase; letter-spacing:0.5px;';
+                catBadge.textContent = obj.category;
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = true;
+                cb.style.cssText = 'width:16px; height:16px; cursor:pointer; accent-color:var(--btn-primary-bg);';
+                cb.addEventListener('change', () => {
+                    // Ana nesneyi ve ayaklarını birlikte toggle et
+                    if (obj.id === 'src_table_top') {
+                        ['src_table_top', 'src_leg_fl', 'src_leg_fr', 'src_leg_bl', 'src_leg_br'].forEach(id => {
+                            if (sceneMeshes[id]) sceneMeshes[id].visible = cb.checked;
+                        });
+                    } else if (obj.id === 'dst_table_top') {
+                        ['dst_table_top', 'dst_leg_fl', 'dst_leg_fr', 'dst_leg_bl', 'dst_leg_br'].forEach(id => {
+                            if (sceneMeshes[id]) sceneMeshes[id].visible = cb.checked;
+                        });
+                    } else {
+                        if (sceneMeshes[obj.id]) sceneMeshes[obj.id].visible = cb.checked;
+                    }
+                });
+
+                row.appendChild(colorDot);
+                row.appendChild(labelSpan);
+                row.appendChild(catBadge);
+                row.appendChild(cb);
+                sceneObjectList.appendChild(row);
+            }
+        }
+
+        // Ayarlar Modalı İşlemleri
+        const settingsModal = document.getElementById('settings-modal');
+        const btnSettings = document.getElementById('btn-settings');
+        const btnCloseSettings = document.getElementById('btn-close-settings');
+        const uiSelector = document.getElementById('ui-selector');
+        const themeSelector = document.getElementById('theme-selector');
+        const animSpeedSelector = document.getElementById('anim-speed');
+        const knobStepSelector = document.getElementById('knob-step');
+
+        let currentUIMode = 'knob';
+        let currentAnimSpeed = parseFloat(animSpeedSelector.value);
+        let currentKnobStep = parseFloat(knobStepSelector.value);
+
+        animSpeedSelector.addEventListener('change', (e) => { currentAnimSpeed = parseFloat(e.target.value); });
+        knobStepSelector.addEventListener('change', (e) => { currentKnobStep = parseFloat(e.target.value); });
+
+        btnSettings.addEventListener('click', () => { settingsModal.style.display = 'flex'; });
+        btnCloseSettings.addEventListener('click', () => { settingsModal.style.display = 'none'; });
+        document.getElementById('btn-spawn-modal').addEventListener('click', () => { document.getElementById('spawn-modal').style.display = 'flex'; });
+        document.getElementById('btn-close-spawn').addEventListener('click', () => { document.getElementById('spawn-modal').style.display = 'none'; });
+        document.getElementById('btn-teach-modal').addEventListener('click', () => { document.getElementById('teach-modal').style.display = 'flex'; });
+        document.getElementById('btn-close-teach').addEventListener('click', () => { document.getElementById('teach-modal').style.display = 'none'; });
+
+        // 3D Gizmo ve Manuel Programlama Değişkenleri
+        let transformControls;
+        let gizmoTarget;
+        let manualWaypoints = [];
+        let lastGripperAction = "none";
+        let lastTcpPos = [0.46, 0.0, 0.69];
+        let lastTcpOri = [0, -Math.PI/2, 0];
+
+        // Gizmo Başlatma
+        gizmoTarget = new THREE.Group();
+        scene.add(gizmoTarget);
+        
+        // Görsel Gizmo Hedefi (Kırmızı Transparan Küre)
+        const gizmoMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.05, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xff0055, wireframe: true, transparent: true, opacity: 0.8 })
+        );
+        gizmoTarget.add(gizmoMesh);
+        gizmoMesh.visible = false; // Başlangıçta gizmo küresi gizli
+
+        transformControls = new TransformControls(camera, renderer.domElement);
+        transformControls.size = 0.75;
+        // Başlangıçta gizmo kapalı
+        // transformControls.attach(gizmoTarget);
+        // scene.add(transformControls);
+
+        const btnToggleGizmo = document.getElementById('btn-toggle-gizmo');
+        const btnSwitchGizmoMode = document.getElementById('btn-switch-gizmo-mode');
+        let gizmoActive = false;
+        let gizmoMode = "translate";
+
+        btnToggleGizmo.addEventListener('click', () => {
+            gizmoActive = !gizmoActive;
+            if (gizmoActive) {
+                transformControls.attach(gizmoTarget);
+                scene.add(transformControls);
+                gizmoMesh.visible = true;
+                btnSwitchGizmoMode.style.display = "block";
+                btnToggleGizmo.innerText = "🎛️ Gizmo Modu: AÇIK (Kapatmak İçin Tıkla)";
+                btnToggleGizmo.style.background = "#10b981";
+            } else {
+                transformControls.detach();
+                scene.remove(transformControls);
+                gizmoMesh.visible = false;
+                btnSwitchGizmoMode.style.display = "none";
+                btnToggleGizmo.innerText = "🎛️ Gizmo Modu: KAPALI (Açmak İçin Tıkla)";
+                btnToggleGizmo.style.background = "#3b82f6";
+            }
+        });
+
+        btnSwitchGizmoMode.addEventListener('click', () => {
+            if (gizmoMode === "translate") {
+                gizmoMode = "rotate";
+                transformControls.setMode("rotate");
+                btnSwitchGizmoMode.innerText = "🔄 İlerleme / Rotasyon Değiştir (Şu an: Rotasyon)";
+                btnSwitchGizmoMode.style.background = "#8b5cf6";
+            } else {
+                gizmoMode = "translate";
+                transformControls.setMode("translate");
+                btnSwitchGizmoMode.innerText = "🔄 İlerleme / Rotasyon Değiştir (Şu an: İlerleme)";
+                btnSwitchGizmoMode.style.background = "#0d9488";
+            }
+        });
+
+        window.addEventListener('keydown', (event) => {
+            if (transformControls && gizmoActive) {
+                if (event.key === 't' || event.key === 'T' || event.key === 'r' || event.key === 'R') { 
+                    btnSwitchGizmoMode.click(); 
+                }
+            }
+        });
+
+        // Arayüz Modu Değişimi (Sade / Gelişmiş)
+        document.getElementById('ui-mode-select').addEventListener('change', (e) => {
+            const mode = e.target.value;
+            if (mode === 'gelismis') {
+                document.getElementById('btn-spawn-modal').style.display = 'inline-block';
+                document.getElementById('btn-teach-modal').style.display = 'inline-block';
+                document.getElementById('btn-scene').style.display = 'inline-block';
+                document.getElementById('pick-place-group').style.display = 'block';
+                if (ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: 'load_advanced_scene' }));
+                }
+            } else {
+                document.getElementById('btn-spawn-modal').style.display = 'none';
+                document.getElementById('btn-teach-modal').style.display = 'none';
+                document.getElementById('btn-scene').style.display = 'none';
+                document.getElementById('pick-place-group').style.display = 'none';
+                if (ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: 'unload_advanced_scene' }));
+                }
+            }
+        });
+
+        document.getElementById('btn-start-fenerbahce').addEventListener('click', () => {
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'start_fenerbahce_mode' }));
+                document.getElementById('btn-start-fenerbahce').innerText = "💛💙 Kanarya Uçuyor... (Lütfen Bekleyin)";
+                document.getElementById('btn-start-fenerbahce').disabled = true;
+                document.getElementById('settings-modal').style.display = 'none'; // Modalı kapatıp şöleni izletelim!
+            }
+        });
+
+        transformControls.addEventListener('dragging-changed', (event) => {
+            controls.enabled = !event.value;
+            if (!event.value && gizmoTarget && lastTcpPos) {
+                // Sürükleme bittiğinde (fare bırakıldığında) gizmo'yu anında robotun GERÇEK fiziksel ucuna hizala!
+                gizmoTarget.position.set(lastTcpPos[0], lastTcpPos[2], -lastTcpPos[1]);
+            }
+        });
+
+        transformControls.addEventListener('change', () => {
+            if (transformControls.dragging && ws.readyState === WebSocket.OPEN) {
+                // Three.js [x, y, z] -> PyBullet [x, -z, y]
+                const tp = gizmoTarget.position;
+                const pb_pos = [tp.x, -tp.z, tp.y];
+                
+                // Rotasyonu Euler olarak al (Yaklaşık bilek oryantasyonu için)
+                const te = gizmoTarget.rotation;
+                const pb_ori = [te.x, te.y, te.z];
+                
+                lastTcpPos = pb_pos; lastTcpOri = pb_ori;
+                
+                ws.send(JSON.stringify({
+                    type: 'gizmo_move',
+                    pos: pb_pos,
+                    ori: pb_ori
+                }));
+            }
+        });
+
+        // Manuel Programlama Buton İşlevleri
+        document.getElementById('btn-manual-attach').addEventListener('click', () => {
+            lastGripperAction = "attach";
+            if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'manual_attach' }));
+        });
+
+        document.getElementById('btn-manual-detach').addEventListener('click', () => {
+            lastGripperAction = "detach";
+            if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'manual_detach' }));
+        });
+
+        document.getElementById('btn-record-waypoint').addEventListener('click', () => {
+            manualWaypoints.push({
+                pos: [...lastTcpPos],
+                ori: [...lastTcpOri],
+                action: lastGripperAction
+            });
+            lastGripperAction = "none"; // Reset action for next waypoint
+            updateWaypointListUI();
+        });
+
+        document.getElementById('btn-clear-program').addEventListener('click', () => {
+            manualWaypoints = [];
+            lastGripperAction = "none";
+            updateWaypointListUI();
+        });
+
+        document.getElementById('btn-execute-program').addEventListener('click', () => {
+            if (manualWaypoints.length === 0) { alert("Çalıştırılacak nokta yok!"); return; }
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'execute_manual_program',
+                    waypoints: manualWaypoints
+                }));
+            }
+        });
+
+        function updateWaypointListUI() {
+            const listEl = document.getElementById('waypoint-list');
+            if (manualWaypoints.length === 0) {
+                listEl.innerHTML = '<div style="color: var(--knob-label); font-style: italic;">Henüz nokta kaydedilmedi.</div>';
+                return;
+            }
+            listEl.innerHTML = manualWaypoints.map((wp, idx) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:var(--panel-bg); padding:8px 10px; border-radius:6px; border:1px solid var(--panel-border);">
+                    <span><b>#${idx+1}</b> Pos:[${wp.pos.map(n=>n.toFixed(2)).join(', ')}]</span>
+                    <span style="background:var(--btn-secondary-bg); padding:2px 6px; border-radius:4px; font-size:0.75rem;">${wp.action.toUpperCase()}</span>
+                </div>
+            `).join('');
+        }
+
+        uiSelector.addEventListener('change', (e) => {
+            currentUIMode = e.target.value;
+            if (currentUIMode === 'knob') {
+                document.getElementById('ui-mode-knob').style.display = 'block';
+                document.getElementById('ui-mode-slider').style.display = 'none';
+            } else {
+                document.getElementById('ui-mode-knob').style.display = 'none';
+                document.getElementById('ui-mode-slider').style.display = 'block';
+            }
+        });
+
+        themeSelector.addEventListener('change', (e) => {
+            const theme = e.target.value;
+            // Tüm tema sınıflarını temizle
+            document.body.className = '';
+
+            if (theme !== 'light') {
+                document.body.classList.add(`theme-${theme}`);
+            }
+
+            // 3D Sahne Arka Planını Güncelle
+            let sceneColor = 0xf0f2f5; // light
+            if (theme === 'dark') sceneColor = 0x0f172a;
+            if (theme === 'fb') sceneColor = 0x0a1128;
+            if (theme === 'modern') sceneColor = 0x000000;
+
+            scene.background = new THREE.Color(sceneColor);
+            scene.fog = new THREE.Fog(sceneColor, 2, 10);
+        });
+
+        // 5. ARAYÜZ KONTROLLERİ VE BİLGİ AKTARIMI
+        const knobs = ['knob1', 'knob2', 'knob3', 'knob4', 'knob5', 'knob6'];
+
+        // Aktif moddan okuyarak değerleri gönder
+        function sendJoints() {
+            if (ws.readyState === WebSocket.OPEN) {
+                const angles = [1, 2, 3, 4, 5, 6].map(i => {
+                    const val = currentUIMode === 'knob'
+                        ? document.getElementById(`j${i}_knob`).value
+                        : document.getElementById(`j${i}_slider`).value;
+                    return parseFloat(val) * (Math.PI / 180);
+                });
+                ws.send(JSON.stringify({ type: 'set_joints', angles: angles }));
+            }
+        }
+
+        // Eksene Git Butonu (Yeni)
+        document.getElementById('btn-fk-apply').addEventListener('click', () => {
+            fkUserInteracting = false;
+            sendJoints();
+        });
+
+        function updateKnobVisual(index, value) {
+            const knob = document.getElementById(knobs[index]);
+            if (!knob) return;
+            const min = parseFloat(knob.getAttribute('data-min'));
+            const max = parseFloat(knob.getAttribute('data-max'));
+            let percent = (value - min) / (max - min);
+            percent = Math.max(0, Math.min(1, percent));
+            const angle = -135 + (percent * 270);
+            knob.style.transform = `rotate(${angle}deg)`;
+        }
+
+        // Senkronizasyon fonksiyonu: Bir UI değiştiğinde diğerini de güncelle
+        function syncUIs(index, val) {
+            // Knob UI güncelle
+            const knobInput = document.getElementById(`j${index + 1}_knob`);
+            if (document.activeElement !== knobInput) {
+                knobInput.value = val;
+            }
+            updateKnobVisual(index, val);
+
+            // Slider UI güncelle
+            const sliderInput = document.getElementById(`j${index + 1}_slider`);
+            if (document.activeElement !== sliderInput) {
+                sliderInput.value = val;
+            }
+            const valDisplay = document.getElementById(`v${index + 1}_slider`);
+            if (valDisplay) valDisplay.innerText = val + '°';
+        }
+
+        let fkUserInteracting = false;
+        let fkInteractionTimeout = null;
+        function markFkInteracting() {
+            fkUserInteracting = true;
+            if (fkInteractionTimeout) clearTimeout(fkInteractionTimeout);
+            fkInteractionTimeout = setTimeout(() => { fkUserInteracting = false; }, 5000);
+        }
+
+        // Event Listener'ları bağla
+        [1, 2, 3, 4, 5, 6].forEach((num, index) => {
+            const knobInput = document.getElementById(`j${num}_knob`);
+            const knobEl = document.getElementById(`knob${num}`);
+            const sliderInput = document.getElementById(`j${num}_slider`);
+
+            // Knob Metin Kutusu Değişimi
+            knobInput.addEventListener('input', () => {
+                markFkInteracting();
+                syncUIs(index, knobInput.value);
+            });
+            knobInput.addEventListener('focus', markFkInteracting);
+
+            // Knob Tekerlek Döndürme
+            knobEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                markFkInteracting();
+                let val = parseFloat(knobInput.value);
+                if (e.deltaY < 0) val += currentKnobStep;
+                else val -= currentKnobStep;
+
+                const min = parseFloat(knobEl.getAttribute('data-min'));
+                const max = parseFloat(knobEl.getAttribute('data-max'));
+                val = Math.max(min, Math.min(max, val));
+
+                // Float yuvarlama (Örn: 0.1 adımlarında oluşan 1.200000001 hatasını önlemek için)
+                val = Math.round(val * 100) / 100;
+
+                syncUIs(index, val);
+            });
+
+            // Slider Değişimi
+            sliderInput.addEventListener('input', () => {
+                markFkInteracting();
+                syncUIs(index, sliderInput.value);
+            });
+            sliderInput.addEventListener('focus', markFkInteracting);
+
+            // İlk görünümü güncelle
+            syncUIs(index, knobInput.value);
+        });
+
+        // Eksenleri Sıfırla Butonu
+        document.getElementById('btn-reset-axes').addEventListener('click', () => {
+            const defaults = [0, 0, 0, 0, 0, 0];
+            defaults.forEach((defVal, i) => {
+                syncUIs(i, defVal);
+            });
+            sendJoints();
+        });
+
+
+
+        // IK - Hedefe Git Butonu
+        document.getElementById('btn-ik-solve').addEventListener('click', () => {
+            if (ws.readyState === WebSocket.OPEN) {
+                const x = parseFloat(document.getElementById('ik-x').value) / 1000.0;
+                const y = parseFloat(document.getElementById('ik-y').value) / 1000.0;
+                const z = parseFloat(document.getElementById('ik-z').value) / 1000.0;
+                const r = parseFloat(document.getElementById('ik-r').value) * (Math.PI / 180);
+                const p = parseFloat(document.getElementById('ik-p').value) * (Math.PI / 180);
+                const yw = parseFloat(document.getElementById('ik-yw').value) * (Math.PI / 180);
+
+                ws.send(JSON.stringify({
+                    type: 'ik_request',
+                    pos: [x, y, z],
+                    euler: [r, p, yw]
+                }));
+            }
+        });
+
+        let targetRobotAngles = [0, 0, 0, 0, 0, 0];
+        let currentRobotAngles = [0, 0, 0, 0, 0, 0];
+
+        function updateSlidersUI(angles) {
+            if (fkUserInteracting) return;
+            angles.forEach((radVal, i) => {
+                const degVal = Math.round(radVal * 180 / Math.PI);
+                const knobInput = document.getElementById(`j${i+1}_knob`);
+                const sliderInput = document.getElementById(`j${i+1}_slider`);
+                if (document.activeElement !== knobInput && document.activeElement !== sliderInput) {
+                    if (knobInput) knobInput.value = degVal;
+                    if (sliderInput) sliderInput.value = degVal;
+                    const valDisplay = document.getElementById(`v${i+1}_slider`);
+                    if (valDisplay) valDisplay.innerText = degVal + '°';
+                    updateKnobVisual(i, degVal);
+                }
+            });
+        }
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.type === 'scene_objects') {
+                data.objects.forEach(obj => buildSceneObject(obj));
+                return;
+            }
+
+            // 1. Robot Eklem Açılarının Güncellenmesi
+            if (data.joint_angles && robot) {
+                targetRobotAngles = data.joint_angles;
+                if (typeof updateSlidersUI === "function") {
+                    updateSlidersUI(data.joint_angles);
+                }
+            }
+
+            // 2. TCP Pozisyonu, Açıları ve Dönüşüm Matrisinin Güncellenmesi
+            if (data.tcp_position && data.tcp_rotation) {
+                const pos = data.tcp_position; // [x, y, z] (Metre)
+                const euler = data.tcp_rotation; // [roll, pitch, yaw] (Radyan)
+
+                lastTcpPos = pos; lastTcpOri = euler;
+
+                // Canlı Rota Çizgisi (Trail) Güncellemesi
+                if (isTrailActive && tcpTrailLineObj) {
+                    const currentPt = new THREE.Vector3(pos[0], pos[2], -pos[1]);
+                    if (tcpTrailPoints.length === 0 || tcpTrailPoints[tcpTrailPoints.length - 1].distanceTo(currentPt) > 0.002) {
+                        tcpTrailPoints.push(currentPt);
+                        
+                        // Gruptaki her bir çizgiyi kendi 3D ofsetiyle güncelleyerek kalın bir hat oluşturuyoruz
+                        tcpTrailLineObj.children.forEach(line => {
+                            const offset = line.userData.offset || [0, 0, 0];
+                            const coords = [];
+                            tcpTrailPoints.forEach(p => {
+                                coords.push(p.x + offset[0], p.y + offset[1], p.z + offset[2]);
+                            });
+                            line.geometry.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
+                            line.geometry.attributes.position.needsUpdate = true;
+                        });
+                    }
+                }
+
+                // Gizmo sürüklenmiyorsa Gizmo konumunu robot ucuna eşle
+                if (transformControls && !transformControls.dragging && gizmoTarget) {
+                    gizmoTarget.position.set(pos[0], pos[2], -pos[1]);
+                }
+
+                // Kullanıcı o sırada input kutusuna odaklanmadıysa arayüzü güncelle (Milimetre cinsinden)
+                if (document.activeElement.id !== "ik-x") document.getElementById("ik-x").value = Math.round(pos[0] * 1000);
+                if (document.activeElement.id !== "ik-y") document.getElementById("ik-y").value = Math.round(pos[1] * 1000);
+                if (document.activeElement.id !== "ik-z") document.getElementById("ik-z").value = Math.round(pos[2] * 1000);
+
+                // Derece cinsinden rotasyon alanları
+                if (document.activeElement.id !== "ik-r") document.getElementById("ik-r").value = (euler[0] * 180 / Math.PI).toFixed(1);
+                if (document.activeElement.id !== "ik-p") document.getElementById("ik-p").value = (euler[1] * 180 / Math.PI).toFixed(1);
+                if (document.activeElement.id !== "ik-yw") document.getElementById("ik-yw").value = (euler[2] * 180 / Math.PI).toFixed(1);
+
+                // Sol Panel İçin 4x4 Homojen Dönüşüm Matrisi Oluşturma
+                const posVec = new THREE.Vector3(pos[0], pos[1], pos[2]);
+                const threeEuler = new THREE.Euler(euler[0], euler[1], euler[2], 'XYZ');
+                const quat = new THREE.Quaternion().setFromEuler(threeEuler);
+
+                const mat = new THREE.Matrix4().compose(posVec, quat, new THREE.Vector3(1, 1, 1));
+                const el = mat.elements; // Three.js matrisi sütun-esaslıdır (column-major)
+
+                const m00 = el[0].toFixed(2).padStart(5, ' '); const m01 = el[4].toFixed(2).padStart(5, ' '); const m02 = el[8].toFixed(2).padStart(5, ' '); const m03 = el[12].toFixed(2).padStart(5, ' ');
+                const m10 = el[1].toFixed(2).padStart(5, ' '); const m11 = el[5].toFixed(2).padStart(5, ' '); const m12 = el[9].toFixed(2).padStart(5, ' '); const m13 = el[13].toFixed(2).padStart(5, ' ');
+                const m20 = el[2].toFixed(2).padStart(5, ' '); const m21 = el[6].toFixed(2).padStart(5, ' '); const m22 = el[10].toFixed(2).padStart(5, ' '); const m23 = el[14].toFixed(2).padStart(5, ' ');
+
+                // Arayüzde mevcutsa matris ekranını güncelle
+                const matrixEl = document.getElementById('tcp-matrix');
+                if (matrixEl) {
+                    matrixEl.innerHTML =
+                        `[ ${m00}  ${m01}  ${m02}  ${m03} ]<br>` +
+                        `[ ${m10}  ${m11}  ${m12}  ${m13} ]<br>` +
+                        `[ ${m20}  ${m21}  ${m22}  ${m23} ]<br>` +
+                        `[  0.00   0.00   0.00   1.00 ]`;
+                }
+            }
+
+            // 3. Dinamik Sahne Nesnelerinin Eşlenmesi
+            if (data.objects) {
+                if (typeof syncThreeObjects === "function") syncThreeObjects(data.objects);
+                if (typeof updateObjectDropdowns === "function") updateObjectDropdowns(data.objects);
+            }
+
+            if (data.type === 'workspace_cloud_data') {
+                renderWorkspaceCloud(data.points);
+            }
+
+            // 4. Çarpışma Hata Bildirimi (Eğer backend'den tetiklenirse)
+            if (data.type === 'collision_error') {
+                const statusEl = document.getElementById('status-overlay');
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    setTimeout(() => { statusEl.style.display = 'none'; }, 1500);
+                }
+            }
+
+            // 5. Fenerbahçe Modu Başlangıcı
+            if (data.type === 'fenerbahce_mode_start') {
+                // Temayı otomatik olarak Fenerbahçe (fb) yap!
+                const themeSel = document.getElementById('theme-select');
+                if (themeSel && themeSel.value !== 'fb') {
+                    themeSel.value = 'fb';
+                    themeSel.dispatchEvent(new Event('change'));
+                }
+                
+                if (sceneMeshes['zemin']) {
+                    if (!defaultZeminColor) defaultZeminColor = sceneMeshes['zemin'].material.color.getHex();
+                    sceneMeshes['zemin'].material.color.setHex(0x001433); // Derin Lacivert
+                }
+                if (canaryLineObj) { scene.remove(canaryLineObj); canaryLineObj.geometry.dispose(); canaryLineObj.material.dispose(); canaryLineObj = null; }
+
+                if (data.line_segments && data.line_segments.length > 0) {
+                    // Kalın, pürüzsüz 3D tüp (neon şerit) oluşturuyoruz!
+                    const points = [];
+                    data.line_segments.forEach((seg, idx) => {
+                        if (idx === 0) {
+                            points.push(new THREE.Vector3(seg[0][0], seg[0][2], -seg[0][1]));
+                        }
+                        points.push(new THREE.Vector3(seg[1][0], seg[1][2], -seg[1][1]));
+                    });
+                    
+                    const curve = new THREE.CatmullRomCurve3(points);
+                    // 0.0055m (5.5mm) kalınlığında 3D tüp geometry oluşturarak rotayı görsel olarak kalınlaştırıyoruz!
+                    const tubeGeo = new THREE.TubeGeometry(curve, 180, 0.0055, 8, false);
+                    const tubeMat = new THREE.MeshStandardMaterial({
+                        color: 0xffed4a,
+                        roughness: 0.2,
+                        metalness: 0.8,
+                        emissive: 0xffed4a,
+                        emissiveIntensity: 0.6
+                    });
+                    canaryLineObj = new THREE.Mesh(tubeGeo, tubeMat);
+                    canaryLineObj.name = "canary_line";
+                    scene.add(canaryLineObj);
+                }
+            }
+
+            // 6. Fenerbahçe Modu Bitişi
+            if (data.type === 'fenerbahce_mode_end') {
+                if (sceneMeshes['zemin'] && defaultZeminColor !== null) {
+                    sceneMeshes['zemin'].material.color.setHex(defaultZeminColor);
+                }
+                if (canaryLineObj) { 
+                    scene.remove(canaryLineObj); 
+                    canaryLineObj.geometry.dispose(); 
+                    if (Array.isArray(canaryLineObj.material)) {
+                        canaryLineObj.material.forEach(m => m.dispose());
+                    } else {
+                        canaryLineObj.material.dispose();
+                    }
+                    canaryLineObj = null; 
+                }
+                if (tcpTrailLineObj) { 
+                    scene.remove(tcpTrailLineObj); 
+                    tcpTrailLineObj.children.forEach(line => {
+                        line.geometry.dispose();
+                        line.material.dispose();
+                    });
+                    tcpTrailLineObj = null; 
+                }
+                isTrailActive = false;
+                tcpTrailPoints = [];
+                
+                const btnFb = document.getElementById('btn-start-fenerbahce');
+                if (btnFb) {
+                    btnFb.innerText = "💛💙 Kanarya Rotasını Başlat";
+                    btnFb.disabled = false;
+                }
+            }
+
+            // 7. Canlı TCP Rota Çizgisi (Trail) Yönetimi
+            if (data.type === 'start_trajectory_trail') {
+                isTrailActive = true;
+                tcpTrailPoints = [];
+                if (tcpTrailLineObj) { 
+                    scene.remove(tcpTrailLineObj); 
+                    tcpTrailLineObj.children.forEach(line => {
+                        line.geometry.dispose();
+                        line.material.dispose();
+                    });
+                    tcpTrailLineObj = null; 
+                }
+                
+                // Rotayı kalın göstermek için 5 adet hafifçe ötelenmiş paralel çizgiden oluşan bir grup yaratıyoruz!
+                tcpTrailLineObj = new THREE.Group();
+                const offsets = [
+                    [0, 0, 0],
+                    [0.0015, 0, 0],
+                    [-0.0015, 0, 0],
+                    [0, 0.0015, 0],
+                    [0, -0.0015, 0]
+                ];
+                offsets.forEach(offset => {
+                    const mat = new THREE.LineBasicMaterial({
+                        color: new THREE.Color(data.color || 0x10b981),
+                        transparent: true,
+                        opacity: 0.8
+                    });
+                    const geo = new THREE.BufferGeometry();
+                    geo.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+                    const line = new THREE.Line(geo, mat);
+                    line.userData = { offset: offset };
+                    tcpTrailLineObj.add(line);
+                });
+                
+                scene.add(tcpTrailLineObj);
+            }
+            if (data.type === 'stop_trajectory_trail') {
+                isTrailActive = false;
+                tcpTrailPoints = [];
+                if (tcpTrailLineObj) { 
+                    scene.remove(tcpTrailLineObj); 
+                    tcpTrailLineObj.children.forEach(line => {
+                        line.geometry.dispose();
+                        line.material.dispose();
+                    });
+                    tcpTrailLineObj = null; 
+                }
+            }
+            if (data.type === 'clear_trajectory_trail') {
+                isTrailActive = false;
+                tcpTrailPoints = [];
+                if (tcpTrailLineObj) { 
+                    scene.remove(tcpTrailLineObj); 
+                    tcpTrailLineObj.children.forEach(line => {
+                        line.geometry.dispose();
+                        line.material.dispose();
+                    });
+                    tcpTrailLineObj = null; 
+                }
+            }
+        };
+
+        // 6. RENDER DÖNGÜSÜ & FPS
+        let frameCount = 0;
+        let lastTime = performance.now();
+        const fpsCounter = document.getElementById('fps-counter');
+
+        let workspaceCloudObj = null;
+        let canaryLineObj = null;
+        let defaultZeminColor = null;
+        let tcpTrailPoints = [];
+        let tcpTrailLineObj = null;
+        let isTrailActive = false;
+        let workspaceMeshObj = null;
+        let lastWorkspacePoints = [];
+        let radialAnimStartTime = 0;
+        let radialAnimDuration = 3500; // 3.5 saniyelik görsel şölen
+        let isRadialAnimating = false;
+        let totalPointsCount = 0;
+        let totalLinesCount = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+
+            // Robot Animasyonu (Smooth Interpolation)
+            if (robot) {
+                const jointNames = ['shoulder_yaw', 'shoulder_pitch', 'elbow_pitch', 'elbow_roll', 'wrist_pitch', 'wrist_roll'];
+                for (let i = 0; i < 6; i++) {
+                    if (currentAnimSpeed >= 1.0) {
+                        currentRobotAngles[i] = targetRobotAngles[i]; // Anında Geçiş
+                    } else {
+                        // Yumuşak Geçiş
+                        currentRobotAngles[i] += (targetRobotAngles[i] - currentRobotAngles[i]) * currentAnimSpeed;
+                    }
+                    if (robot.joints[jointNames[i]]) {
+                        robot.setJointValue(jointNames[i], currentRobotAngles[i]);
+                    }
+                }
+            }
+
+            // Çalışma Uzayı Büyüme Animasyonu (Radial Reveal)
+            if (isRadialAnimating) {
+                const now = performance.now();
+                const elapsed = now - radialAnimStartTime;
+                const progress = Math.min(1.0, elapsed / radialAnimDuration);
+                
+                // Kübik ease-out ile daha sinematik bir açılış
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                
+                const currentPoints = Math.floor(totalPointsCount * easeOut);
+                const currentLines = Math.floor(totalLinesCount * easeOut);
+
+                if (workspaceCloudObj && workspaceCloudObj.geometry) {
+                    workspaceCloudObj.geometry.setDrawRange(0, currentPoints);
+                }
+                if (workspaceMeshObj && workspaceMeshObj.geometry) {
+                    workspaceMeshObj.geometry.setDrawRange(0, currentLines);
+                }
+
+                if (progress >= 1.0) {
+                    isRadialAnimating = false;
+                }
+            }
+
+            renderer.render(scene, camera);
+
+            // FPS Hesaplama
+            frameCount++;
+            const now = performance.now();
+            if (now - lastTime >= 1000) {
+                fpsCounter.innerText = `FPS: ${frameCount}`;
+                frameCount = 0;
+                lastTime = now;
+            }
+        }
+        animate();
+
+        // Ekran boyutu değiştiğinde
+        window.addEventListener('resize', () => {
+            camera.aspect = viewContainer.clientWidth / viewContainer.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(viewContainer.clientWidth, viewContainer.clientHeight);
+        });
+        const threeObjects = {};
+
+        // 1. Arayüzden Dinamik Obje Ekleme Sinyali
+        window.spawnObject = function () {
+            const type = document.getElementById("spawn-type").value;
+            const w = parseFloat(document.getElementById("spawn-w").value);
+            const d = parseFloat(document.getElementById("spawn-d").value);
+            const h = parseFloat(document.getElementById("spawn-h").value);
+
+            let color = [0.1, 0.5, 0.8, 1.0];
+            let pos = [0.5, -0.3, h / 2];
+            if (type === "kutu") { color = [0.9, 0.4, 0.0, 1.0]; pos = [0.5, -0.3, h * 2]; }
+            if (type === "thor_hammer") { color = [0.4, 0.4, 0.5, 1.0]; pos = [0.5, -0.3, 0.45]; }
+            if (type === "silindir") { color = [0.7, 0.1, 0.1, 1.0]; pos = [0.4, 0.0, h / 2]; }
+
+            ws.send(JSON.stringify({
+                type: "spawn_object", obj_type: type, pos: pos, ori: [0, 0, 0], size: [w, d, h], color: color
+            }));
+        }
+
+        // 2. Kart Üzerinden Pozisyon Güncelleme
+        window.updateObjectPose = function (objId) {
+            const x = parseFloat(document.getElementById(`pos-x-${objId}`).value);
+            const y = parseFloat(document.getElementById(`pos-y-${objId}`).value);
+            const z = parseFloat(document.getElementById(`pos-z-${objId}`).value);
+            const yaw = parseFloat(document.getElementById(`ori-y-${objId}`).value) * Math.PI / 180;
+
+            ws.send(JSON.stringify({
+                type: "update_object", obj_id: objId, pos: [x, y, z], ori: [0, 0, yaw]
+            }));
+        }
+
+        // 3. Obje Silme
+        window.deleteObject = function (objId) {
+            ws.send(JSON.stringify({ type: "delete_object", obj_id: objId }));
+            if (threeObjects[objId]) {
+                scene.remove(threeObjects[objId]);
+                delete threeObjects[objId];
+            }
+            const card = document.getElementById(`card-${objId}`);
+            if (card) card.remove();
+        }
+
+        // 4. Planlama Tetikleme
+        window.runPickPlace = function () {
+            const item = document.getElementById("plan-item-select").value;
+            const target = document.getElementById("plan-target-select").value;
+            const offset = document.getElementById("plan-offset").value;
+            if (!item || !target) { alert("Lütfen taşınacak kutuyu ve hedef masayı seçin!"); return; }
+
+            ws.send(JSON.stringify({ type: "plan_pick_place", item_id: item, target_id: target, approach_offset: offset }));
+        }
+
+        // 5. PyBullet -> Three.js Eşleme ve UI Kart Yönetimi (ws.onmessage içinde çağrılacak)
+        function syncThreeObjects(backendObjects) {
+            const listContainer = document.getElementById("object-list-container");
+
+            for (const id in threeObjects) {
+                if (!backendObjects[id]) {
+                    scene.remove(threeObjects[id]);
+                    delete threeObjects[id];
+                    const card = document.getElementById(`card-${id}`);
+                    if (card) card.remove();
+                }
+            }
+
+            for (const id in backendObjects) {
+                const obj = backendObjects[id];
+                const pos = obj.position;
+                const q = obj.quaternion;
+
+                if (!threeObjects[id]) {
+                    if (sceneMeshes[id]) {
+                        threeObjects[id] = sceneMeshes[id];
+                    } else {
+                        if (obj.type === "thor_hammer") {
+                            const group = new THREE.Group();
+                            group.name = id;
+                            scene.add(group);
+                            threeObjects[id] = group;
+                            sceneMeshes[id] = group;
+
+                            const mtlLoader = new MTLLoader();
+                            mtlLoader.load('../thor%20hammer/thor%20hammer%20.mtl', (materials) => {
+                                materials.preload();
+                                const objLoader = new OBJLoader();
+                                objLoader.setMaterials(materials);
+                                objLoader.load('../thor%20hammer/thor_hammer_clean.obj', (object) => {
+                                    object.scale.set(obj.size[0], obj.size[0], obj.size[0]);
+                                    object.traverse((child) => {
+                                        if (child.isMesh) {
+                                            child.castShadow = true;
+                                            child.receiveShadow = true;
+                                            if (child.material) {
+                                                child.material.metalness = 0.6;
+                                                child.material.roughness = 0.3;
+                                            }
+                                        }
+                                    });
+                                    group.add(object);
+                                });
+                            });
+                        } else {
+                            let geometry;
+                            if (obj.type === "masa" || obj.type === "kutu" || obj.type === "ayak") {
+                                geometry = new THREE.BoxGeometry(obj.size[0], obj.size[2], obj.size[1]);
+                            } else if (obj.type === "silindir") {
+                                geometry = new THREE.CylinderGeometry(obj.size[0], obj.size[0], obj.size[1], 32);
+                            }
+
+                            const material = new THREE.MeshStandardMaterial({
+                                color: new THREE.Color(obj.color[0], obj.color[1], obj.color[2]),
+                                roughness: 0.4, metalness: 0.1
+                            });
+                            const mesh = new THREE.Mesh(geometry, material);
+                            mesh.castShadow = true;
+                            mesh.receiveShadow = true;
+                            mesh.name = id;
+                            scene.add(mesh);
+                            threeObjects[id] = mesh;
+                            sceneMeshes[id] = mesh;
+                        }
+                    }
+
+                    if (obj.type !== "ayak") {
+                        const card = document.createElement("div");
+                        card.id = `card-${id}`; card.className = "object-card";
+                        card.style.cssText = "background:var(--group-bg); border:1px solid var(--group-border); border-radius:6px; padding:12px; margin-bottom:10px; color:var(--text-main);";
+                        card.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold; margin-bottom:8px;">
+                                <span>${id.toUpperCase()} (${obj.type})</span>
+                                <span style="color:var(--accent-red); cursor:pointer;" onclick="deleteObject('${id}')">Sil</span>
+                            </div>
+                            <div style="display:flex; gap:6px;">
+                                <input type="number" id="pos-x-${id}" value="${pos[0].toFixed(2)}" step="0.02" onchange="updateObjectPose('${id}')" style="flex:1; padding:4px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); border-radius:4px; text-align:center;">
+                                <input type="number" id="pos-y-${id}" value="${pos[1].toFixed(2)}" step="0.02" onchange="updateObjectPose('${id}')" style="flex:1; padding:4px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); border-radius:4px; text-align:center;">
+                                <input type="number" id="pos-z-${id}" value="${pos[2].toFixed(2)}" step="0.02" onchange="updateObjectPose('${id}')" style="flex:1; padding:4px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); border-radius:4px; text-align:center;">
+                            </div>
+                            <div style="margin-top:8px; font-size:11px; display:flex; align-items:center; justify-content:space-between;">
+                                <span>Yaw (°):</span> <input type="number" id="ori-y-${id}" value="0" step="5" onchange="updateObjectPose('${id}')" style="width:60px; padding:4px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); border-radius:4px; text-align:center;">
+                            </div>
+                        `;
+                        listContainer.appendChild(card);
+                    }
+                }
+
+                // Koordinat Sistemi Çevrimi: PyBullet Z-Up -> Three.js Y-Up [x, z, -y]
+                threeObjects[id].position.set(pos[0], pos[2], -pos[1]);
+                const threeQuat = new THREE.Quaternion(q[0], q[2], -q[1], q[3]);
+                threeObjects[id].setRotationFromQuaternion(threeQuat);
+            }
+        }
+
+        function updateObjectDropdowns(objects) {
+            const itemSel = document.getElementById("plan-item-select");
+            const targetSel = document.getElementById("plan-target-select");
+            const currentItem = itemSel.value;
+            const currentTarget = targetSel.value;
+
+            itemSel.innerHTML = '<option value="">Seçiniz...</option>';
+            targetSel.innerHTML = '<option value="">Seçiniz...</option>';
+
+            for (const id in objects) {
+                if (objects[id].type === "kutu" || objects[id].type === "thor_hammer") {
+                    itemSel.innerHTML += `<option value="${id}">${id} (${objects[id].type})</option>`;
+                } else if (objects[id].type === "masa") {
+                    targetSel.innerHTML += `<option value="${id}">${id} (Masa)</option>`;
+                }
+            }
+            itemSel.value = currentItem;
+            targetSel.value = currentTarget;
+        }
+
+        window.updateIK = function () {
+            const x = parseFloat(document.getElementById("ik-x").value) / 1000.0;
+            const y = parseFloat(document.getElementById("ik-y").value) / 1000.0;
+            const z = parseFloat(document.getElementById("ik-z").value) / 1000.0;
+            const r = parseFloat(document.getElementById("ik-r").value) * Math.PI / 180;
+            const p = parseFloat(document.getElementById("ik-p").value) * Math.PI / 180;
+            const yw = parseFloat(document.getElementById("ik-yw").value) * Math.PI / 180;
+            ws.send(JSON.stringify({ type: "ik_update", position: [x, y, z], rotation: [r, p, yw] }));
+        }
+
+        function getJetColor(v) {
+            // v: 0.0 (en iç/mavi) -> 0.25 (camgöbeği) -> 0.5 (yeşil) -> 0.75 (sarı) -> 1.0 (en dış/kırmızı)
+            let r = Math.max(0, Math.min(1, 1.5 - Math.abs(v - 0.75) * 4));
+            let g = Math.max(0, Math.min(1, 1.5 - Math.abs(v - 0.5) * 4));
+            let b = Math.max(0, Math.min(1, 1.5 - Math.abs(v - 0.25) * 4));
+            if (v > 0.75) { g = Math.max(0, 1 - (v - 0.75) * 4); b = 0; }
+            if (v < 0.25) { r = 0; g = Math.max(0, v * 4); b = 1; }
+            return [r, g, b];
+        }
+
+        function renderWorkspaceCloud(points) {
+            if (workspaceCloudObj) { scene.remove(workspaceCloudObj); workspaceCloudObj.geometry.dispose(); workspaceCloudObj.material.dispose(); workspaceCloudObj = null; }
+            if (workspaceMeshObj) { scene.remove(workspaceMeshObj); workspaceMeshObj.geometry.dispose(); workspaceMeshObj.material.dispose(); workspaceMeshObj = null; }
+
+            if (!points || points.length === 0) return;
+            lastWorkspacePoints = points;
+
+            // 1. Noktaları robot merkezine (0,0,0) olan radyal mesafelerine göre SIRALA (İçten dışarı animasyon için)
+            const sortedPoints = points.map(p => {
+                const dist = Math.hypot(p[0], p[1], p[2]);
+                return { p, dist };
+            }).sort((a, b) => a.dist - b.dist);
+
+            let minDist = sortedPoints[0].dist;
+            let maxDist = sortedPoints[sortedPoints.length - 1].dist;
+            const distRange = maxDist - minDist || 1;
+
+            const vertices = [];
+            const colors = [];
+            sortedPoints.forEach(item => {
+                const p = item.p;
+                // PyBullet [x, y, z] -> Three.js [x, z, -y]
+                vertices.push(p[0], p[2], -p[1]);
+                
+                // İçten dışarı doğru Jet Colormap
+                const normDist = (item.dist - minDist) / distRange;
+                const c = getJetColor(normDist);
+                colors.push(c[0], c[1], c[2]);
+            });
+
+            totalPointsCount = sortedPoints.length;
+
+            // 1. NOKTA BULUTU (POINTS)
+            const geomPoints = new THREE.BufferGeometry();
+            geomPoints.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            geomPoints.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+            const matPoints = new THREE.PointsMaterial({
+                size: 0.028,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85
+            });
+
+            workspaceCloudObj = new THREE.Points(geomPoints, matPoints);
+            workspaceCloudObj.name = "workspace_cloud";
+            scene.add(workspaceCloudObj);
+
+            // 2. TEL KAFES AĞ (WIREFRAME LINE MESH)
+            // Ardışık J2/J3 dilimlerini dikey yaylar (petals) olarak birleştir ve onları da merkeze mesafelerine göre sırala
+            const rawLines = [];
+            for (let i = 0; i < points.length - 1; i++) {
+                const p1 = points[i];
+                const p2 = points[i + 1];
+                const distBetween = Math.hypot(p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]);
+                if (distBetween < 0.08) {
+                    const d1 = Math.hypot(p1[0], p1[1], p1[2]);
+                    const d2 = Math.hypot(p2[0], p2[1], p2[2]);
+                    const avgDist = (d1 + d2) / 2;
+                    rawLines.push({ p1, p2, avgDist, d1, d2 });
+                }
+            }
+
+            rawLines.sort((a, b) => a.avgDist - b.avgDist);
+            totalLinesCount = rawLines.length;
+
+            const lineVertices = [];
+            const lineColors = [];
+            rawLines.forEach(item => {
+                const p1 = item.p1; const p2 = item.p2;
+                lineVertices.push(p1[0], p1[2], -p1[1], p2[0], p2[2], -p2[1]);
+                const c1 = getJetColor((item.d1 - minDist) / distRange);
+                const c2 = getJetColor((item.d2 - minDist) / distRange);
+                lineColors.push(c1[0], c1[1], c1[2], c2[0], c2[1], c2[2]);
+            });
+
+            const geomLines = new THREE.BufferGeometry();
+            geomLines.setAttribute('position', new THREE.Float32BufferAttribute(lineVertices, 3));
+            geomLines.setAttribute('color', new THREE.Float32BufferAttribute(lineColors, 3));
+
+            const matLines = new THREE.LineBasicMaterial({
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.45,
+                linewidth: 1
+            });
+
+            workspaceMeshObj = new THREE.LineSegments(geomLines, matLines);
+            workspaceMeshObj.name = "workspace_mesh";
+            scene.add(workspaceMeshObj);
+
+            updateWorkspaceVisibility();
+            startRadialAnimation();
+        }
+
+        function startRadialAnimation() {
+            radialAnimStartTime = performance.now();
+            isRadialAnimating = true;
+        }
+
+        function updateWorkspaceVisibility() {
+            const cbToggle = document.getElementById("cb-toggle-workspace");
+            const modeSel = document.getElementById("workspace-view-mode");
+            if (!cbToggle || !modeSel) return;
+
+            const visible = cbToggle.checked;
+            const mode = modeSel.value;
+
+            if (workspaceCloudObj) { workspaceCloudObj.visible = visible && (mode === "points" || mode === "hybrid"); }
+            if (workspaceMeshObj) { workspaceMeshObj.visible = visible && (mode === "mesh" || mode === "hybrid"); }
+        }
+
+        // Buton Event Listener'ları
+        const btnLoadWorkspace = document.getElementById("btn-load-workspace");
+        const btnGenWorkspace = document.getElementById("btn-generate-workspace");
+        const cbToggleWorkspace = document.getElementById("cb-toggle-workspace");
+        const modeSelectWorkspace = document.getElementById("workspace-view-mode");
+        const btnReplayAnim = document.getElementById("btn-replay-workspace-anim");
+
+        if (btnLoadWorkspace) {
+            btnLoadWorkspace.addEventListener("click", () => {
+                if (ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: "generate_workspace_cloud", force: false }));
+                }
+            });
+        }
+        if (btnGenWorkspace) {
+            btnGenWorkspace.addEventListener("click", () => {
+                if (ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: "generate_workspace_cloud", force: true }));
+                }
+            });
+        }
+        if (cbToggleWorkspace) { cbToggleWorkspace.addEventListener("change", updateWorkspaceVisibility); }
+        if (modeSelectWorkspace) { modeSelectWorkspace.addEventListener("change", updateWorkspaceVisibility); }
+        if (btnReplayAnim) { btnReplayAnim.addEventListener("click", startRadialAnimation); }
+    </script>
+</body>
+
+</html>
